@@ -1,3 +1,4 @@
+import PricingPlanDetails from "./PricingPlanDetails";
 import { Link } from "wouter";
 import { Loader2 } from "lucide-react";
 import HeroWatermark from "@/components/HeroWatermark";
@@ -15,13 +16,14 @@ type PricingPlansProps = {
 
 export default function PricingPlans({ annual, setAnnual, loading, onGetStarted, trialCard, pageCard }: PricingPlansProps) {
   return (
-    <div className="pricing-design">
+    <div className={pageCard ? "pricing-design pricing-compact" : "pricing-design"}>
       <section className="pricing-hero" aria-labelledby="pricing-heading">
         <HeroWatermark corner="right" className="pricing-watermark" />
         <div className="pricing-hero-copy">
           <span className="pricing-hero-pill">Plans &amp; Pricing</span>
           <h1 id="pricing-heading">Choose your plan</h1>
           <p>Accessible content, whether you work on your own or with a team.</p>
+          {pageCard && <nav className="pricing-plan-shortcuts" aria-label="Jump to subscription plans"><span>Subscription plans:</span> <a href="#individual-title">Individual</a><a href="#team-title">Team</a></nav>}
         </div>
       </section>
       <section className="pricing-plans-section" aria-label="Compare pricing options">
@@ -43,15 +45,12 @@ export default function PricingPlans({ annual, setAnnual, loading, onGetStarted,
                 {annual ? "Save $29 compared with 12 monthly payments." : <>Or <strong>$199/year</strong> with annual billing.</>}
               </p>
             </div>
-            <div className="pricing-allowance">
-              <strong>130 Credits</strong>
-              <span>Credits can be used across all tools and are renewed on a monthly basis.</span>
-            </div>
+            <PricingPlanDetails label={<>130 Credits</>}><p>Credits can be used across all tools and are renewed on a monthly basis.</p>
             <ul className="pricing-benefits">
               <li>One account for personal, individual use</li>
               <li>All four available Remedy tools</li>
               <li>Email support</li>
-            </ul>
+            </ul></PricingPlanDetails>
             <button type="button" className="pricing-choose" onClick={onGetStarted} disabled={loading}>
               {loading ? <><Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />Redirecting…</> : <>Choose Individual <span aria-hidden="true">→</span></>}
             </button>
@@ -67,15 +66,12 @@ export default function PricingPlans({ annual, setAnnual, loading, onGetStarted,
               <p className="pricing-price"><span>$249</span><span className="pricing-unit">/person/year</span></p>
               <p className="pricing-price-caption">Starts at <strong>$498/year</strong> for 2 people.</p>
             </div>
-            <div className="pricing-allowance">
-              <strong>145 Credits <small>per person</small></strong>
-              <span>Credits can be used across all tools and are renewed on a monthly basis.</span>
-            </div>
+            <PricingPlanDetails label={<>145 Credits <small>per person</small></>}><p>Credits can be used across all tools and are renewed on a monthly basis.</p>
             <ul className="pricing-benefits">
               <li>Team admin dashboard; Credits are not shared</li>
               <li>Member invitations and per-user history</li>
               <li>Priority email support; credit card or invoice/PO</li>
-            </ul>
+            </ul></PricingPlanDetails>
             <Link href="/team" className="pricing-choose">Choose Team <span aria-hidden="true">→</span></Link>
             <p className="pricing-terms">Paid annually in full upfront. Annual payments are nonrefundable.</p>
           </article>

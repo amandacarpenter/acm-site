@@ -1,3 +1,4 @@
+import PricingPlanDetails from "./PricingPlanDetails";
 import {useEffect,useRef,useState} from "react";
 import {useAuth} from "@clerk/clerk-react";
 import {FileText,ArrowRight,X,Upload} from "lucide-react";
@@ -28,8 +29,8 @@ export default function PageOrder(){
   if(!enabled)return null;
   return <article className="pricing-plan pricing-page-order" aria-labelledby="pp-offer"><div className="pricing-plan-intro"><div className="pp-title"><h2 id="pp-offer">Pay by the Page</h2><span className="pp-new">New</span></div><p>Remediate one document without a subscription.</p></div>
   <div className="pricing-team-billing">One-time purchase</div><div className="pricing-price-area"><p className="pricing-price"><span>$0.50</span><span className="pricing-unit">per source page</span></p><p className="pricing-price-caption">Review your price before checkout.</p></div>
-  <div className="pricing-allowance"><strong>Word or PDF</strong><span>Upload a Word document or PDF. Choose the format you want back.</span></div>
-  <ul className="pricing-benefits"><li>Choose an editable Word file or a PDF</li><li>Apply available trial credits first</li><li>No monthly commitment</li></ul>
+  <PricingPlanDetails label={<>Word or PDF</>}><p>Upload a Word document or PDF. Choose the format you want back.</p>
+  <ul className="pricing-benefits"><li>Choose an editable Word file or a PDF</li><li>Apply available trial credits first</li><li>No monthly commitment</li></ul></PricingPlanDetails>
   <button className="pricing-choose" onClick={show}>Upload your doc <ArrowRight size={17} aria-hidden="true"/></button><p className="pricing-terms">Free account required. No automatic renewal.</p>
   <dialog ref={modal} aria-labelledby="pp-heading" className="pp-dialog" onClose={()=>{open(false);setError("");}}><div className="pp-body"><header><span className="pp-kicker">REMEDY DOCS / PAY BY THE PAGE</span><button aria-label="Close" className="pp-close" onClick={()=>modal.current?.close()}><X size={20}/></button></header><h2 id="pp-heading">{order?"Your document order":doc&&pages>0?"Your upfront quote":"Get your document quote"}</h2>
   {!order&&<fieldset className="pp-formats"><legend>Output format</legend>{(["pdf","docx"] as const).map(m=><label key={m}><input type="radio" name="page-order-format" checked={mode===m} disabled={busy} onChange={()=>setMode(m)}/>{m==="pdf"?"PDF (.pdf)":"Word (.docx)"}</label>)}</fieldset>}

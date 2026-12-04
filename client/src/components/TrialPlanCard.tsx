@@ -1,3 +1,4 @@
+import PricingPlanDetails from "./PricingPlanDetails";
 import { useState } from "react";
 import { Link } from "wouter";
 import { useAuth, useClerk } from "@clerk/clerk-react";
@@ -43,15 +44,12 @@ export default function TrialPlanCard() {
       <p className="pricing-price"><span>$0</span><span className="pricing-unit">for 14 days</span></p>
       <p className="pricing-price-caption">No credit card. No automatic charge.</p>
     </div>
-    <div className="pricing-allowance">
-      <strong>{FREE_TRIAL_CREDITS} Credits</strong>
-      <span>Use across all four tools. One-time allowance, with no monthly refill.</span>
-    </div>
+    <PricingPlanDetails label={<>{FREE_TRIAL_CREDITS} Credits</>}><p>Use across all four tools. One-time allowance, with no monthly refill.</p>
     <ul className="pricing-benefits">
       <li>All four available Remedy tools</li>
       <li>Ends after 14 days or when Credits run out</li>
       <li>Choose a paid plan whenever you're ready</li>
-    </ul>
+    </ul></PricingPlanDetails>
     <div className="pricing-trial-actions">
       {!isLoaded || (isSignedIn && trial.isLoading) ? <p role="status">Checking your account…</p> : !isSignedIn ? <>
         <Link href="/signup?trial=1" className="pricing-choose" data-testid="pricing-free-trial">Start Free Trial <span aria-hidden="true">→</span></Link>
