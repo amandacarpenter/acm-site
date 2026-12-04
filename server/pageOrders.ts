@@ -108,11 +108,11 @@ export class PageOrders {
   }
   async sweep(){for(const r of this.db.prepare(`SELECT id FROM page_orders WHERE state IN ${ACTIVE}`).all() as {id:string}[]){try{await this.advance(r.id);}catch{console.error("[Pay by the Page] Reconciliation will retry",r.id);}}}
 }
-export function registerPageOrders(app:Express,p:PageOrders,auth:RequestHandler){
-  const base="/api/page-orders";app.get(base+"/available",(_q,r)=>r.json({available:true}));
+export function registerPageOrders(app:Express,p:PageOrders,auth:RequestHandler,accept=()=>true){
+  const base="/api/page-orders";app.get(base+"/available",(_q,r)=>r.set("Cache-Control","no-store").json({available:accept()}));
   app.use(base,auth);const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:25*1024*1024,files:1,fields:2,parts:4}}).single("file");
   app.get(base,async(_q,r)=>{const owner=r.locals.creditUserId;r.json({credits:await p.available(owner),orders:(p.db.prepare("SELECT * FROM page_orders WHERE owner=? AND (created>? OR state NOT IN ('ready','closed')) ORDER BY created DESC LIMIT 10").all(owner,Date.now()-2*86400000) as Order[]).map(o=>p.public(o))});});
-  app.post(base,upload,async(q,r)=>{if(!q.file)return void r.status(400).json({error:"Choose a PDF."});r.json(await p.start(r.locals.creditUserId,q.file,Number(q.body.cents),String(q.body.attempt)));});
+  app.post(base,(q,r,next)=>{if(!accept())return void r.status(503).json({error:"New document orders are temporarily paused."});next();},upload,async(q,r)=>{if(!q.file)return void r.status(400).json({error:"Choose a PDF."});r.json(await p.start(r.locals.creditUserId,q.file,Number(q.body.cents),String(q.body.attempt)));});
   app.use(base+"/:id",(q,r,next)=>{const o=p.get(String(q.params.id));if(o?.owner!==r.locals.creditUserId)return void r.status(404).json({error:"Order not found."});next();});
   app.get(base+"/:id",async(q,r)=>{r.json(await p.advance(String(q.params.id)));});
   app.post(base+"/:id/cancel",async(q,r)=>{r.json(await p.advance(String(q.params.id),true));});

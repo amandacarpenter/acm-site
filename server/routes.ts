@@ -4041,7 +4041,8 @@ print('ok')
     }));
     process.once("SIGTERM", () => manager.close());
     largeDocsAvailable = true;
-    if(stripe && process.env.LARGE_DOCS_PUBLIC_ENABLED==="true" && process.env.PAGE_ORDERS_ENABLED==="true"){
+    const launchEnvironment=process.env.RAILWAY_ENVIRONMENT_ID==="6a81a03b-12b1-44be-91bb-14179b74d1b2" && process.env.RAILWAY_SERVICE_ID==="5616f78b-590c-48ac-aea3-1223359874dc";
+    if(stripe && process.env.LARGE_DOCS_PUBLIC_ENABLED==="true" && (launchEnvironment || process.env.PAGE_ORDERS_ENABLED==="true")){
       try{
         pageOrders=new PageOrders(alertsDb,trialLedger,stripe,manager,path.join(root,"page-order-inbox"),async owner=>{
           const b=await getCreditBalance(owner);
@@ -4049,7 +4050,7 @@ print('ok')
           if(!trialLedger.activation(owner) && b.meta.subscribed!==true)return 0;
           return Math.max(0,b.monthlyLimit-b.monthlyUsed);
         });
-        registerPageOrders(app,pageOrders,documentTaskAuth);
+        registerPageOrders(app,pageOrders,documentTaskAuth,()=>process.env.PAGE_ORDERS_ENABLED!=="false");
       }catch{console.error("[Pay by the Page] Initialization failed; offer disabled");}
     }
     } catch (error: any) {
