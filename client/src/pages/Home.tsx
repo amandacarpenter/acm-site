@@ -61,7 +61,8 @@ export default function Home() {
       <main id="main-content">
       {pageOrdersAvailable && <aside aria-label="New pricing option" className="border-b border-[#b8dcd8] bg-[#edf8f6] text-[#154c48]">
         <a href="/pricing#pay-by-the-page" className="block px-4 py-2 text-center text-sm leading-5 hover:bg-[#e1f2ef] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0f766e]">
-          <strong>New: Pay by the Page.</strong>{" "}Remediate a Word document or PDF for $0.50 per source page.{" "}
+          <span className="mr-1 inline-block rounded-full bg-[#0e625b] px-2 py-0.5 align-middle text-[11px] font-bold leading-4 tracking-wide text-white">NEW</span>{" "}
+          <strong>Pay by the Page.</strong>{" "}Remediate a Word document or PDF for $0.50 per source page.{" "}
           <span className="whitespace-nowrap font-semibold underline underline-offset-2">See pricing <span aria-hidden="true">→</span></span>
         </a>
       </aside>}
