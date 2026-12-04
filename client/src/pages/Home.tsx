@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import HomeHero, { HomeHeader } from "@/components/home/HomeHero";
 import IncidentBanner from "@/components/IncidentBanner";
@@ -41,6 +41,15 @@ const CheckerExperience = lazy(() =>
 
 export default function Home() {
   useDocumentTitle("Document Accessibility Remediation Software | Remedy508");
+  const [pageOrdersAvailable, setPageOrdersAvailable] = useState(false);
+  useEffect(() => {
+    const request = new AbortController();
+    fetch("/api/page-orders/available", {signal: request.signal, cache: "no-store"})
+      .then(response => response.ok ? response.json() : null)
+      .then(result => { if (!request.signal.aborted) setPageOrdersAvailable(result?.available === true); })
+      .catch(() => {});
+    return () => request.abort();
+  }, []);
 
   return (
     <div className="min-h-screen bg-white" data-testid="home-page">
@@ -50,6 +59,12 @@ export default function Home() {
       <HomeHeader links={SITE_NAV_LINKS} />
 
       <main id="main-content">
+      {pageOrdersAvailable && <aside aria-label="New pricing option" className="border-b border-[#b8dcd8] bg-[#edf8f6] text-[#154c48]">
+        <a href="/pricing#pay-by-the-page" className="block px-4 py-2 text-center text-sm leading-5 hover:bg-[#e1f2ef] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0f766e]">
+          <strong>New: Pay by the Page.</strong>{" "}Remediate a Word document or PDF for $0.50 per source page.{" "}
+          <span className="whitespace-nowrap font-semibold underline underline-offset-2">See pricing <span aria-hidden="true">→</span></span>
+        </a>
+      </aside>}
       {/* ── HERO ── */}
       <HomeHero />
 

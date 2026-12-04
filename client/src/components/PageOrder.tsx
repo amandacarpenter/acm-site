@@ -17,6 +17,10 @@ export default function PageOrder(){
   const show=()=>{setError("");setOrder(null);setDoc(null);setPages(0);setCredits(null);open(true);};
   useEffect(()=>{fetch("/api/page-orders/available",{cache:"no-store"}).then(r=>r.json()).then(v=>enable(v.available===true)).catch(()=>{});},[]);
   useEffect(()=>{if(enabled&&ret)open(true);},[enabled,ret]);
+  useEffect(()=>{if(enabled && window.location.hash==="#pay-by-the-page"){
+    const target=document.getElementById("pay-by-the-page");
+    target?.focus({preventScroll:true});target?.scrollIntoView({block:"start"});
+  }},[enabled]);
   useEffect(()=>{if(opened&&!modal.current?.open)modal.current?.showModal();},[opened]);
   useEffect(()=>{if(!opened||!isLoaded||!isSignedIn)return;let live=true;void (async()=>{try{const v=await (await req("")).json();if(!live)return;setCredits(v.credits);setOrders(v.orders);const existing=v.orders.find((o:Order)=>o.id===ret)||v.orders.find((o:Order)=>!["ready","closed","expired"].includes(o.state));if(existing)setOrder(existing);}catch(e:any){if(live)setError(e.message);}})();return()=>{live=false;};},[opened,isSignedIn,isLoaded]);
   useEffect(()=>{if(!opened||!order||["ready","closed","expired"].includes(order.state))return;let live=true,tm:ReturnType<typeof setTimeout>;
@@ -27,7 +31,7 @@ export default function PageOrder(){
   const start=()=>void run(async()=>{if(!doc||credits===null||!pages)return;const data=new FormData();data.append("file",doc);data.append("cents",String(cents));data.append("mode",mode);data.append("pages",String(pages));data.append("attempt",attempt.current);const v=await(await req("",{method:"POST",body:data})).json();setOrder(v);if(v.checkoutUrl)window.location.assign(v.checkoutUrl);});
   const download=()=>void run(async()=>{if(!order)return;const blob=await(await req("/"+order.id+"/download")).blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=order.name.replace(/\.(pdf|docx)$/i,"")+"-accessible."+order.mode;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);});
   if(!enabled)return null;
-  return <article className="pricing-plan pricing-page-order" aria-labelledby="pp-offer"><div className="pricing-plan-intro"><div className="pp-title"><h2 id="pp-offer">Pay by the Page</h2><span className="pp-new">New</span></div><p>Remediate one document without a subscription.</p></div>
+  return <article id="pay-by-the-page" tabIndex={-1} className="pricing-plan pricing-page-order scroll-mt-28" aria-labelledby="pp-offer"><div className="pricing-plan-intro"><div className="pp-title"><h2 id="pp-offer">Pay by the Page</h2><span className="pp-new">New</span></div><p>Remediate one document without a subscription.</p></div>
   <div className="pricing-team-billing">One-time purchase</div><div className="pricing-price-area"><p className="pricing-price"><span>$0.50</span><span className="pricing-unit">per source page</span></p><p className="pricing-price-caption">Review your price before checkout.</p></div>
   <PricingPlanDetails label={<>Word or PDF</>}><p>Upload a Word document or PDF. Choose the format you want back.</p>
   <ul className="pricing-benefits"><li>Choose an editable Word file or a PDF</li><li>Apply available trial credits first</li><li>No monthly commitment</li></ul></PricingPlanDetails>
