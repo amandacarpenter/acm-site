@@ -1,5 +1,11 @@
 # Trial pricing-card change: flow inventory
 
+## Pay by the Page
+- Preserve Free Trial, Individual and Team checkout and existing Docs processing.
+- Signed-out PDF quote, explicit account sign-in, trial offsets and final one-time total.
+- Server verifies page count and owns order, credits, payment authorization and download.
+- Recover incomplete orders after redirect/restart. Capture only when output is available; cancel holds and restore reserved credits on failure. No subscription fulfillment.
+
 ## November 12 PDF duplicate-reference repair
 - Production admin identifies The-Parent-Post-October-2026.pdf failing with duplicate image reference.
 - Repeated model references to one extractor ID must not abort or duplicate that source occurrence.

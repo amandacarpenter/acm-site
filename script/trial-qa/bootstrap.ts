@@ -7,6 +7,8 @@ window.fetch=async (input,init) => {
   const url=String(input);
   if (!url.startsWith("/api/")) return realFetch(input,init);
   const json=(value:any,status=200)=>Promise.resolve(new Response(JSON.stringify(value),{status,headers:{"Content-Type":"application/json"}}));
+  if(url==="/api/page-orders/available")return json({available:true});
+  if(url==="/api/page-orders" && (!init?.method || init.method==="GET"))return json({credits:10,orders:[]});
   if (url==="/api/incident-status") return json({active:false});
   if (url==="/api/large-docs/config") return json({minPages:51,maxPages:400,maxMegabytes:25,retentionHours:24,creditsPerPage:1,production:true});
   if (url==="/api/large-docs/jobs" && (!init?.method || init.method==="GET")) return json({jobs:[]});
