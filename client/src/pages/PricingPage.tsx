@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth, useUser } from "@clerk/clerk-react";
 import { useDocumentTitle } from "@/hooks/use-document-title";
 import TrialPlanCard from "@/components/TrialPlanCard";
+import PageOrder from "@/components/PageOrder";
 
 const PRICE_MONTHLY = "price_1U0nJxAaDElV6hZxPUcTnm6i"; // $19/mo
 const PRICE_ANNUAL  = "price_1U0nK2AaDElV6hZxv9vmPBz4"; // $199/yr
@@ -88,6 +89,7 @@ export default function PricingPage() {
       <PricingPlans annual={annual} setAnnual={setAnnual} loading={loading} onGetStarted={handleGetStarted} trialCard={<TrialPlanCard />} />
 
       {/* FAQ */}
+      <PageOrder />
       <section className="py-16 sm:py-20 bg-white border-t" aria-labelledby="faq-heading">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
           <h2 id="faq-heading" className="text-2xl font-bold text-[#3a485b] mb-8 text-center">Common questions</h2>

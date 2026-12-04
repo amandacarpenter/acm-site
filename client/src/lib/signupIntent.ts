@@ -5,6 +5,7 @@
 // __clerk_ticket to the link) are always allowed through.
 
 export type SignupIntent =
+  | { kind: "page" }
   | { kind: "trial" }
   | { kind: "individual"; billing: "monthly" | "annual" }
   | { kind: "team"; seats: number; payment: "card" | "invoice" }
@@ -18,6 +19,7 @@ export function readSignupIntent(search: string): SignupIntent {
   if (p.get("__clerk_ticket") || p.get("__clerk_status")) return { kind: "invite" };
   if (p.get("trial") === "1") return { kind: "trial" };
   const plan = p.get("plan");
+  if(plan==="page")return {kind:"page"};
   if (plan === "monthly" || plan === "annual") return { kind: "individual", billing: plan };
   if (plan === "team") {
     const seats = Math.min(MAX_TEAM_SEATS, Math.max(2, parseInt(p.get("seats") || "2") || 2));
@@ -30,6 +32,7 @@ export function readSignupIntent(search: string): SignupIntent {
 // Query string (with leading "?") that carries the intent between /signup and /login.
 export function intentQuery(intent: SignupIntent): string {
   switch (intent.kind) {
+    case "page": return "?plan=page";
     case "trial": return "?trial=1";
     case "individual": return `?plan=${intent.billing}`;
     case "team": return `?plan=team&seats=${intent.seats}&payment=${intent.payment}`;
@@ -41,6 +44,7 @@ export function intentQuery(intent: SignupIntent): string {
 // straight to payment for paid plans, to the trial card for the trial.
 export function intentDestination(intent: SignupIntent): string | null {
   switch (intent.kind) {
+    case "page": return "/pricing?pageOrder=new";
     case "trial": return "/pricing?trial=1";
     case "individual": return `/pricing?checkout=${intent.billing}`;
     case "team":

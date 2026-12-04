@@ -13,6 +13,7 @@ type Saved = LargeDocumentJob & { owner: string; fingerprint: string; fake: bool
 export type LargeConfig = {
   root: string; pipeline: string; model: string; fake?: boolean; python?: string; chunkSize?: number; ttl?: number;
   minPages?: number; production?: boolean;
+  minPagesForOwner?: (owner:string)=>number;
   onSave?: (job: LargeDocumentJob, owner: string, reference: string) => void;
   billing?: { charge: (id: string, owner: string, pages: number) => Promise<void>; refund: (id: string, owner: string) => Promise<void> };
 };
@@ -86,7 +87,7 @@ export class LargeDocuments {
     try {
       const { stdout } = await exec(this.config.python || "python3", [path.join(this.config.pipeline, "large_document_worker.py"), "inspect", source], { timeout: 30_000, maxBuffer: 1024 * 1024 });
       const totalPages = JSON.parse(stdout).pages;
-      if (totalPages < (this.config.minPages || 1)) {
+      if (totalPages < (this.config.minPagesForOwner?.(owner) || this.config.minPages || 1)) {
         const error = new Error("Choose Standard for documents of 50 pages or fewer.");
         Object.assign(error, { publicMessage: error.message }); throw error;
       }

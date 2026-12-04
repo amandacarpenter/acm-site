@@ -31,6 +31,7 @@ import { FREE_TRIAL_CREDITS } from "../shared/trial";
 import { withCreditLock } from "./creditLock";
 import { LargeDocumentBilling, LargeBillingError } from "./largeDocumentBilling";
 import { registerLargeDocuments } from "./largeDocuments";
+import { PageOrders, ppOwner, registerPageOrders } from "./pageOrders";
 let largeBilling: LargeDocumentBilling | undefined;
 
 // Upload size limits are enforced here to match what the Knowledge Base documents to users
@@ -4005,6 +4006,7 @@ print('ok')
     },
   });
   let largeDocsAvailable = false;
+  let pageOrders: PageOrders | undefined;
   if (process.env.LARGE_DOCS_ENABLED === "true") {
     try {
     const root = process.env.LARGE_DOCS_DATA_DIR || "/data/large-documents";
@@ -4018,8 +4020,13 @@ print('ok')
     }
     const manager = registerLargeDocuments(app, {
       root, pipeline: process.env.NODE_ENV === "production" ? path.resolve("dist/pdf_pipelines") : path.resolve("server/pdf_pipelines"),
-      model: process.env.LARGE_DOCS_MODEL, production: true, minPages: 51, chunkSize: 20, billing: largeBilling,
-      onSave: (job, owner, reference) => largeBilling!.report(job, owner, reference),
+      model: process.env.LARGE_DOCS_MODEL, production: true, minPages: 51, chunkSize: 20,
+      minPagesForOwner: owner=>ppOwner(owner)?1:51,
+      billing: {
+        charge:async(ref,owner,pages)=>{if(ppOwner(owner)){if(!pageOrders)throw new Error("Page orders unavailable");pageOrders.admit(owner,pages);return;}await largeBilling!.charge(ref,owner,pages);},
+        refund:async(ref,owner)=>{if(!ppOwner(owner))await largeBilling!.refund(ref,owner);}
+      },
+      onSave: (job, owner, reference) => {if(!ppOwner(owner))largeBilling!.report(job, owner, reference);},
     }, (req, res, next) => documentTaskAuth(req, res, () => {
       void (async () => {
         if (process.env.LARGE_DOCS_PUBLIC_ENABLED !== "true") {
@@ -4034,10 +4041,23 @@ print('ok')
     }));
     process.once("SIGTERM", () => manager.close());
     largeDocsAvailable = true;
+    const launchEnvironment=process.env.RAILWAY_ENVIRONMENT_ID==="6a81a03b-12b1-44be-91bb-14179b74d1b2" && process.env.RAILWAY_SERVICE_ID==="5616f78b-590c-48ac-aea3-1223359874dc";
+    if(stripe && process.env.LARGE_DOCS_PUBLIC_ENABLED==="true" && (launchEnvironment || process.env.PAGE_ORDERS_ENABLED==="true")){
+      try{
+        pageOrders=new PageOrders(alertsDb,trialLedger,stripe,manager,path.join(root,"page-order-inbox"),async owner=>{
+          const b=await getCreditBalance(owner);
+          if(b.meta.plan!=="trial" || (b.meta.trialExpiresAt && b.meta.trialExpiresAt<=Date.now()))return 0;
+          if(!trialLedger.activation(owner) && b.meta.subscribed!==true)return 0;
+          return Math.max(0,b.monthlyLimit-b.monthlyUsed);
+        });
+        registerPageOrders(app,pageOrders,documentTaskAuth,()=>process.env.PAGE_ORDERS_ENABLED!=="false");
+      }catch{console.error("[Pay by the Page] Initialization failed; offer disabled");}
+    }
     } catch (error: any) {
       console.error("[Large documents] Feature remains disabled:", error.message);
     }
   }
+  app.get("/api/page-orders/available",(_q,r)=>r.json({available:false}));
   if (!largeDocsAvailable) {
     app.use("/api/large-docs", documentTaskAuth, (_req, res) => {
       res.status(503).json({ error: "Large-document processing is not enabled yet. Standard Remedy Docs remains available." });
@@ -4751,6 +4771,13 @@ Rules:
       return res.status(400).send(`Webhook Error: ${err.message}`);
     }
 
+    // Document orders are reconciled against Stripe server-side; never pass
+    // them into subscription fulfillment or credit-pack notification logic.
+    if(event.type==="checkout.session.completed" && (event.data.object as Stripe.Checkout.Session).metadata?.plan==="page_order"){
+      const id=(event.data.object as Stripe.Checkout.Session).metadata!.order;
+      if(!pageOrders || !id || !pageOrders.get(id))return res.status(503).json({received:false});
+      return res.json({received:true}); // Durable worker sweep also runs if the browser closes.
+    }
     // Handle checkout completed — mark user as subscribed in Clerk
     // Owner alert for every completed checkout (best-effort, never blocks the webhook).
     if (event.type === "checkout.session.completed") {
