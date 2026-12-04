@@ -1,5 +1,11 @@
 # Trial pricing-card change: flow inventory
 
+## Page-order format and pricing layout
+- Desktop grid: Free Trial + Pay by the Page, then Individual + Team; mobile follows the same reading order.
+- PDF and Word DOCX inputs, one selected PDF or Word output, same source-page price.
+- Word input is locally selected, then explicitly submitted to a restricted, temporary layout converter for a page count. No payment or remediation occurs at quote time.
+- Preserve format on idempotent retry, checkout return and download. Pre-existing orders default to PDF.
+
 ## Pay by the Page
 - Preserve Free Trial, Individual and Team checkout and existing Docs processing.
 - Signed-out PDF quote, explicit account sign-in, trial offsets and final one-time total.

@@ -10,9 +10,10 @@ type PricingPlansProps = {
   loading: boolean;
   onGetStarted: () => void;
   trialCard?: ReactNode;
+  pageCard?: ReactNode;
 };
 
-export default function PricingPlans({ annual, setAnnual, loading, onGetStarted, trialCard }: PricingPlansProps) {
+export default function PricingPlans({ annual, setAnnual, loading, onGetStarted, trialCard, pageCard }: PricingPlansProps) {
   return (
     <div className="pricing-design">
       <section className="pricing-hero" aria-labelledby="pricing-heading">
@@ -23,9 +24,10 @@ export default function PricingPlans({ annual, setAnnual, loading, onGetStarted,
           <p>Accessible content, whether you work on your own or with a team.</p>
         </div>
       </section>
-      <section className="pricing-plans-section" aria-label="Compare Free Trial, Individual and Team plans">
-        <div className={`pricing-plans${trialCard ? " has-trial" : ""}`}>
+      <section className="pricing-plans-section" aria-label="Compare pricing options">
+        <div className={`pricing-plans${trialCard ? " has-trial" : ""}${pageCard ? " with-page" : ""}`}>
           {trialCard}
+          {pageCard}
           <article className="pricing-plan" aria-labelledby="individual-title">
             <div className="pricing-plan-intro">
               <h2 id="individual-title">Individual</h2>

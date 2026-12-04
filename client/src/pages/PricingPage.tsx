@@ -86,10 +86,9 @@ export default function PricingPage() {
           </div>
         )}
 
-      <PricingPlans annual={annual} setAnnual={setAnnual} loading={loading} onGetStarted={handleGetStarted} trialCard={<TrialPlanCard />} />
+      <PricingPlans annual={annual} setAnnual={setAnnual} loading={loading} onGetStarted={handleGetStarted} trialCard={<TrialPlanCard />} pageCard={<PageOrder />} />
 
       {/* FAQ */}
-      <PageOrder />
       <section className="py-16 sm:py-20 bg-white border-t" aria-labelledby="faq-heading">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
           <h2 id="faq-heading" className="text-2xl font-bold text-[#3a485b] mb-8 text-center">Common questions</h2>

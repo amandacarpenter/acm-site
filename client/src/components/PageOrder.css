@@ -13,3 +13,8 @@
 .pp-link{min-height:44px;color:#135f59;font-weight:650;text-decoration:underline;text-underline-offset:3px}.pp-body footer{margin-top:16px;padding-top:12px;border-top:1px solid #dce5e6;font-size:12px}
 .pp-filename{overflow-wrap:anywhere;font-weight:bold}.pp-filename svg{flex:none}.pp-receipt{background:#f3f8f7;border-radius:10px;padding:4px 15px}.pp-receipt>div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0}.pp-total{font-weight:700;border-top:1px solid #c2d5d2}.pp-label{display:block;font-weight:650;font-size:14px}.pp-body select{width:100%;padding:10px;border:1px solid #92a4ad;border-radius:7px;min-height:44px;margin:6px 0 16px}.pp-error{color:#922f29}
 @media(max-width:760px){.pp-strip{display:grid;grid-template-columns:1fr auto;padding:20px;gap:14px}.pp-icon{display:none}.pp-copy{grid-column:1/-1}.pp-rate{text-align:left}.pp-area{padding:0 16px 32px}.pp-body{padding:18px}.pp-primary{padding:10px 14px}}
+.pricing-plans.has-trial.with-page:has(.pricing-page-order){grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px}
+@media(max-width:700px){.pricing-plans.has-trial.with-page:has(.pricing-page-order){grid-template-columns:minmax(0,1fr);max-width:560px}}
+.pp-formats{margin:18px 0 12px;border:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.pp-formats legend{font-weight:700;margin-bottom:8px}.pp-formats label{display:flex;align-items:center;gap:8px;border:1px solid #b6c8c6;border-radius:8px;padding:10px 14px;cursor:pointer}
+.pp-formats label:has(:checked){background:#edf8f6;border-color:#0f7068}.pp-formats input{accent-color:#0f7068}

@@ -17,7 +17,7 @@ FROM node:20-slim
 WORKDIR /app
 
 # Install Python + pip
-RUN apt-get update && apt-get install -y python3 python3-pip python3-venv ffmpeg curl tesseract-ocr fonts-dejavu-core libjpeg-dev zlib1g-dev libpng-dev libpango-1.0-0 libpangoft2-1.0-0 libffi-dev libgdk-pixbuf2.0-0 shared-mime-info --no-install-recommends && rm -rf /var/lib/apt/lists/* \
+RUN apt-get update && apt-get install -y python3 python3-pip python3-venv libreoffice-writer libseccomp2 fonts-liberation ffmpeg curl tesseract-ocr fonts-dejavu-core libjpeg-dev zlib1g-dev libpng-dev libpango-1.0-0 libpangoft2-1.0-0 libffi-dev libgdk-pixbuf2.0-0 shared-mime-info --no-install-recommends && rm -rf /var/lib/apt/lists/* \
     && curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp \
     && chmod a+rx /usr/local/bin/yt-dlp
 
@@ -42,6 +42,9 @@ COPY fonts/ ./fonts/
 # production Python environment. A broken renderer must fail the build, not
 # waste a customer's AI conversion and discover the problem at download time.
 RUN python dist/pdf_pipelines/text_pdf_health.py
+RUN python -c "from docx import Document; import sys; d=Document(); d.add_paragraph('Page layout check'); d.save(sys.stdout.buffer)" \
+    | python dist/pdf_pipelines/page_order_layout.py \
+    | python -c "import sys,fitz; d=fitz.open(stream=sys.stdin.buffer.read(),filetype='pdf'); assert len(d)==1 and 'Page layout check' in d[0].get_text()"
 
 # Start both services via a shell script
 COPY start.sh ./
