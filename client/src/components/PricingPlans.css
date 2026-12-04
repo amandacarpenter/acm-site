@@ -64,7 +64,6 @@
   .pricing-hero h1{font-size:36px;line-height:1.25}
   .pricing-watermark{top:80px}
 }
-@media(max-width:359px){.pricing-hero{min-height:426px}}
 @media(prefers-reduced-motion:reduce){.pricing-design *{transition:none!important}}
 .pricing-plans.has-trial{max-width:1240px;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .has-trial .pricing-plan{padding-left:24px;padding-right:24px}
@@ -84,11 +83,6 @@
 }
 
 /* Preserve the two-by-two comparison without reserving empty bands inside each card. */
-.pricing-compact .pricing-hero{min-height:0;padding:20px 24px}
-.pricing-compact .pricing-watermark{top:0}
-.pricing-compact .pricing-hero-pill{padding:2px 12px;margin-bottom:8px}
-.pricing-compact .pricing-hero h1{font-size:clamp(32px,3vw,42px);margin-bottom:6px;line-height:1.08}
-.pricing-compact .pricing-hero p{font-size:16px;line-height:1.45}
 .pricing-compact .pricing-plans-section{padding-top:18px}
 .pricing-compact .pricing-plans{row-gap:16px}
 .pricing-compact .pricing-plan{padding-bottom:14px}
@@ -117,8 +111,8 @@
 .pricing-plan-details[open] summary span::after{transform:rotate(225deg);vertical-align:-3px}
 .pricing-plan-details summary:focus-visible{outline:3px solid var(--pricing-teal);outline-offset:2px}
 .pricing-plan-details>div>p{margin:0 0 8px;color:var(--pricing-muted)}
-@media(max-width:700px),(max-height:650px){
-  .pricing-plan-shortcuts{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px;font-size:14px;margin-top:3px}
+@media(max-width:700px),(max-height:900px){
+  .pricing-plan-shortcuts{position:absolute;top:100%;left:0;right:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px;font-size:14px;margin-top:4px}
   .pricing-plan-shortcuts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:600;color:white}
   .pricing-plan-shortcuts a:focus-visible{outline-color:white}
 }
