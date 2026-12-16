@@ -1,6 +1,7 @@
 # ── Stage 1: Build the frontend ──────────────────────────────────────────────
 FROM node:20-slim AS builder
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libnss3 libexpat1 fonts-liberation && rm -rf /var/lib/apt/lists/*
 COPY package*.json ./
 RUN npm ci
 COPY . .

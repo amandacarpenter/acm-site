@@ -2,6 +2,7 @@ import express, { type Express } from "express";
 import fs from "fs";
 import path from "path";
 import { injectSeoMeta } from "./seo-html";
+import { guideHtml } from "./guide-html";
 
 // Custom domains that should show the coming-soon page
 const COMING_SOON_HOSTS = ["remedy508.com", "www.remedy508.com", "remedy508.ai", "www.remedy508.ai"];
@@ -191,12 +192,19 @@ export function serveStatic(app: Express) {
   // fall through to index.html if the file doesn't exist
   // Never intercept API routes — let Express handle those
   const indexHtmlTemplate = fs.readFileSync(path.resolve(distPath, "index.html"), "utf-8");
+  const pages = new Map<string,string>(Object.entries(JSON.parse(
+    fs.readFileSync(path.resolve(__dirname, "public-pages.json"), "utf8")
+  )));
   app.use("/{*path}", (req, res) => {
     // NOTE: Express 5 rebases req.path/req.url to "/" for wildcard mount
     // patterns like this one -- req.originalUrl retains the real request path.
     const requestPath = req.originalUrl.split("?")[0];
     if (requestPath.startsWith("/api/")) return res.status(404).json({ error: "Not found" });
-    const html = injectSeoMeta(indexHtmlTemplate, requestPath);
+    const route = requestPath.replace(/\/+$/, "") || "/";
+    const body = pages.get(route) ?? guideHtml(route);
+    const template = injectSeoMeta(indexHtmlTemplate, body ? route : requestPath);
+    const html = body ? template.replace('<div id="root"></div>', () =>
+      '<div id="root">' + body + '</div>') : template;
     res.set({ "Content-Type": "text/html" }).send(html);
   });
 }
