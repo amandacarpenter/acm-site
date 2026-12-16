@@ -41,6 +41,7 @@ async function buildAll() {
 
   console.log("generating sitemap...");
   await generateSitemap();
+  await (await import("./prerender")).prerender();
 
   console.log("building server...");
   const pkg = JSON.parse(await readFile("package.json", "utf-8"));

@@ -1,0 +1,138 @@
+{
+  "/": {
+    "title": "Accessible PDF & Word Remediation for Higher Ed | Remedy508",
+    "description": "Fix PDFs, Word files, Canvas pages, images and video for WCAG and Section 508. Start with a free check. Plans from $19/month or $0.50 per page."
+  },
+  "/accessibility-checker": {
+    "title": "Free PDF Accessibility Checker, No Signup | Remedy508",
+    "description": "Check a PDF or Word file for missing tags, headings, alt text, tables and language in seconds. Free, private and runs in your browser. No account needed."
+  },
+  "/screen-reader-simulation": {
+    "title": "Free Screen Reader Simulator for PDFs | Remedy508",
+    "description": "Hear how a screen reader reads your PDF or Word document, including headings, lists, tables and alt text in reading order. Free, private, no signup."
+  },
+  "/remedy-tools": {
+    "title": "508 Remediation Software: PDF, Word, Canvas | Remedy508",
+    "description": "Remedy508 tools fix PDFs and Word files, Canvas HTML, image alt text and video captions for Section 508 and WCAG 2.1 AA. Try 14 days free, no card."
+  },
+  "/accessibility-guides/articles/welcome-to-remedy508": {
+    "title": "Getting Started with Remedy508: Overview",
+    "description": "An overview of what Remedy508 does and how it helps you make PDFs, Word files, Canvas pages, images and video accessible quickly."
+  },
+  "/accessibility-guides/articles/creating-account-logging-in": {
+    "title": "Create Your Remedy508 Account and Log In",
+    "description": "Step-by-step walkthrough of signing up for Remedy508, starting your free trial and logging in for the first time."
+  },
+  "/accessibility-guides/articles/tour-of-your-dashboard": {
+    "title": "Remedy508 Dashboard Tour: Credits, Tools, Settings",
+    "description": "Learn what's on your Remedy508 dashboard, including Credit usage, quick access to each tool and your account settings."
+  },
+  "/accessibility-guides/articles/uploading-your-first-file": {
+    "title": "How to Upload and Remediate Your First File",
+    "description": "How to upload a Word document or PDF to Remedy508 and get an accessible version back for the first time."
+  },
+  "/accessibility-guides/articles/understanding-your-results": {
+    "title": "Understanding Your Remediation Results | Remedy508",
+    "description": "How to read your remediated file, what each applied fix means and what to review before you publish it."
+  },
+  "/accessibility-guides/articles/document-fixer-word-doc": {
+    "title": "How to Remediate a Word Doc or PDF with Remedy Docs",
+    "description": "Walk through fixing a real Word document or PDF with Remedy Docs, from upload to download, including how auto-detection picks the right process."
+  },
+  "/accessibility-guides/articles/alt-text-generator": {
+    "title": "AI Alt Text Generator for Images and Charts",
+    "description": "Generate accurate, descriptive alt text for images and charts with Remedy Image, then review and edit it before publishing."
+  },
+  "/accessibility-guides/articles/canvas-html-fixer": {
+    "title": "Fix Canvas Page Accessibility: Canvas HTML Fixer",
+    "description": "Clean up Canvas LMS page HTML so headings, links, tables and images meet accessibility standards using Remedy HTML."
+  },
+  "/accessibility-guides/articles/video-transcription-captions": {
+    "title": "Generate Video Captions and Transcripts Automatically",
+    "description": "Upload a video or audio file and get accurate captions and a full text transcript for accessible course videos with Remedy Video."
+  },
+  "/accessibility-guides/articles/save-powerpoint-as-pdf": {
+    "title": "How to Save PowerPoint as an Accessible PDF",
+    "description": "The right PowerPoint export settings to keep tags and structure when you save a .pptx as a PDF for accessibility remediation."
+  },
+  "/accessibility-guides/articles/save-google-slides-as-pdf": {
+    "title": "How to Save Google Slides as an Accessible PDF",
+    "description": "Export a Google Slides deck as a PDF with the right settings so it is ready for accessibility remediation."
+  },
+  "/accessibility-guides/articles/save-word-doc-as-pdf": {
+    "title": "How to Save a Word Doc as an Accessible PDF",
+    "description": "When to keep a file in Word and when to convert to PDF, plus the export settings that keep headings and tags intact."
+  },
+  "/accessibility-guides/articles/export-canva-accessible-pdf": {
+    "title": "How to Export an Accessible PDF from Canva",
+    "description": "The Canva download settings that give you the most accessible PDF possible, and what still needs fixing afterward."
+  },
+  "/accessibility-guides/articles/scan-paper-document-to-pdf": {
+    "title": "How to Scan a Paper Document to an Accessible PDF",
+    "description": "Scanning tips for clear, readable PDFs that OCR and remediation tools can turn into accessible documents."
+  },
+  "/accessibility-guides/articles/what-file-types-accepted": {
+    "title": "Supported File Types for Remedy508 Remediation",
+    "description": "A complete list of file formats Remedy508 accepts and the common file types to convert before you upload."
+  },
+  "/accessibility-guides/articles/opening-remediated-pdf-acrobat": {
+    "title": "Review a Remediated PDF in Adobe Acrobat",
+    "description": "How to open and review your remediated PDF in Adobe Acrobat for final checks or further editing."
+  },
+  "/accessibility-guides/articles/fixing-reading-order": {
+    "title": "How to Fix PDF Reading Order in Acrobat",
+    "description": "Find and correct reading order problems in a PDF using Acrobat's Tags and Reading Order tools, step by step."
+  },
+  "/accessibility-guides/articles/editing-alt-text-after": {
+    "title": "How to Edit Alt Text in a PDF with Acrobat",
+    "description": "Review and improve the alt text on images in a remediated PDF using Adobe Acrobat."
+  },
+  "/accessibility-guides/articles/running-acrobat-checker": {
+    "title": "How to Run Acrobat's Accessibility Checker",
+    "description": "Use Adobe Acrobat's built-in Accessibility Checker to test your PDF and understand which results need manual review."
+  },
+  "/accessibility-guides/articles/editing-pdf-free-no-acrobat": {
+    "title": "How to Edit an Accessible PDF Without Acrobat (Free)",
+    "description": "Free tools and workflows for reviewing and lightly editing an accessible PDF when you don't have Adobe Acrobat."
+  },
+  "/accessibility-guides/articles/what-to-do-if-not-perfect": {
+    "title": "Troubleshooting PDF Remediation Problems",
+    "description": "Common imperfections in remediated files, like reading order, tables and alt text, and how to fix each one."
+  },
+  "/accessibility-guides/articles/accessibility-101-wcag": {
+    "title": "What WCAG 2.1 AA Means: A Plain-Language Guide",
+    "description": "A plain-language explanation of WCAG 2.1 AA: what it requires for documents and course materials and why it matters."
+  },
+  "/accessibility-guides/articles/writing-good-alt-text": {
+    "title": "How to Write Good Alt Text: Quick Guide",
+    "description": "What to include in alt text, what to leave out and common mistakes to avoid, with examples for course materials."
+  },
+  "/accessibility-guides/articles/heading-structure-matters": {
+    "title": "How to Use Headings for Document Accessibility",
+    "description": "How proper heading levels help screen reader users navigate Word files and PDFs, and how to set them up correctly."
+  },
+  "/accessibility-guides/articles/color-contrast-rule": {
+    "title": "Color Contrast 4.5:1 Rule Explained (WCAG)",
+    "description": "What the WCAG 4.5:1 contrast ratio means in practice and how to check the colors in your documents and slides."
+  },
+  "/accessibility-guides/articles/making-tables-accessible": {
+    "title": "How to Make Tables Accessible in Word and PDF",
+    "description": "How to structure data tables with header rows so screen readers can read rows, columns and headers correctly."
+  },
+  "/accessibility-guides/articles/accessibility-law-title-ii": {
+    "title": "Title II, Section 508 and ADA for Higher Education",
+    "description": "What colleges and universities are required to do for digital accessibility under ADA Title II, Section 508 and the ADA."
+  },
+  "/accessibility-guides/articles/common-accessibility-myths": {
+    "title": "Common Digital Accessibility Myths, Debunked",
+    "description": "Clearing up common misconceptions about digital accessibility: what it is, who it helps and why it's everyone's job."
+  },
+  "/accessibility-guides/articles/before-after-real-document": {
+    "title": "Before and After: A Real PDF Remediation Example",
+    "description": "A side-by-side look at an inaccessible document before and after remediation, and what changed for screen reader users."
+  },
+  "/accessibility-guides/articles/how-to-check-your-output-is-accessible": {
+    "title": "How to Check a Document Is Actually Accessible",
+    "description": "A 10-minute checklist with free tools to confirm a remediated document is accessible before you publish it."
+  }
+}

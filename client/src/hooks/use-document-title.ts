@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import copy from "@shared/search-copy.json";
+import { useLocation } from "wouter";
 
 /**
  * Syncs document.title on client-side (SPA) navigation. Server-side
@@ -8,11 +10,13 @@ import { useEffect } from "react";
  * full page reload, since wouter doesn't trigger a new server request.
  */
 export function useDocumentTitle(title: string) {
+  const [path] = useLocation();
+  const entry = Object.hasOwn(copy, path) ? copy[path as keyof typeof copy] : undefined;
   useEffect(() => {
     const previous = document.title;
-    document.title = title;
+    document.title = entry?.title ?? title;
     return () => {
       document.title = previous;
     };
-  }, [title]);
+  }, [title, entry]);
 }

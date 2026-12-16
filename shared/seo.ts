@@ -32,7 +32,9 @@ export interface RouteMeta {
   lastmod?: string;
 }
 
-export const ROUTES: RouteMeta[] = [
+import searchCopy from "./search-copy.json";
+const copy: Partial<Record<string, {title: string; description: string}>> = searchCopy;
+const baseRoutes: RouteMeta[] = [
   {
     path: "/",
     title: "Document Accessibility Remediation Software | Remedy508",
@@ -141,6 +143,7 @@ export const ROUTES: RouteMeta[] = [
     priority: 0.2,
   },
 ];
+export const ROUTES = baseRoutes.map(route => ({...route, ...copy[route.path]}));
 
 /**
  * Sitemap and SEO entries for every Remedy508 Insights article. Derived from
@@ -246,6 +249,7 @@ export function getRouteMeta(pathname: string): RouteMeta | undefined {
       changefreq: "monthly",
       priority: 0.5,
       jsonLd: "article",
+      ...copy[pathname],
     };
   }
   return undefined;
